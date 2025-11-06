@@ -9,7 +9,27 @@
 
 import shutil
 import sys
+import unicodedata
 from typing import List, Optional, Tuple
+
+
+def get_display_width(text: str) -> int:
+    """计算字符串在终端中的显示宽度（考虑中文等宽字符）
+
+    Args:
+        text: 要计算宽度的字符串
+
+    Returns:
+        显示宽度（中文字符=2，英文字符=1）
+    """
+    width = 0
+    for char in text:
+        ea_width = unicodedata.east_asian_width(char)
+        if ea_width in ("F", "W"):
+            width += 2
+        else:
+            width += 1
+    return width
 
 
 class ClaudeCodeColors:
@@ -33,6 +53,7 @@ class ClaudeCodeColors:
     # 背景色（用于用户消息）
     BG_LIGHT_GRAY = "\033[47m"   # 浅灰背景
     BG_LIGHT_BLUE = "\033[104m"  # 浅蓝背景（备选）
+    BG_DARK_GRAY = "\033[100m"   # 暗灰背景（输入激活状态）
 
     # 特殊符号
     BULLET = "●"           # 用于工具调用
@@ -241,42 +262,29 @@ class ClaudeCodeStyle:
         return f"{purple}{'─' * width}{reset}"
 
     def get_input_prompt(self, with_borders: bool = True) -> str:
-        """获取输入提示符（仅上边框版本）
+        """获取输入提示符。
 
         Args:
-            with_borders: 是否显示上边框线
+            with_borders: 是否在提示符前额外留出空行。
 
         Returns:
-            输入提示符
-
-        Example:
-            当 with_borders=True（输入时）:
-            ──────────────────────────────────────────────
-            > [用户在这里输入]
-
-            当 with_borders=False（普通提示）:
-            >
+            极简 `>` 提示符字符串。
         """
         prompt = self.colors.PROMPT
 
         if with_borders:
-            # 输入时：显示上边框 + 提示符
-            separator = self.get_separator()
-            return f"\n{separator}\n{prompt} "
+            # 输入时：保留空行 + 简洁提示符
+            return f"\n{prompt} "
         else:
             # 简单提示符
             return f"{prompt} "
 
     def get_input_bottom_border(self) -> str:
-        """获取输入框下边线
-
-        Returns:
-            浅紫色下边线
-        """
-        return self.get_separator()
+        """获取输入框下边线（当前风格不再绘制下边线）。"""
+        return ""
 
     def capture_user_input(self) -> Tuple[str, int]:
-        """交互式捕获用户输入，同时保持上下边界线可见。
+        """交互式捕获用户输入，并即时渲染浅灰背景输入框。
 
         Returns:
             (用户原始输入, 渲染的行数) —— 行数用于后续清除输入框。
@@ -287,13 +295,17 @@ class ClaudeCodeStyle:
             import tty
         except ImportError:
             text = input(self.get_input_prompt(with_borders=True))
-            print(self.get_input_bottom_border())
-            return text, 3
+            bottom_border = self.get_input_bottom_border()
+            if bottom_border:
+                print(bottom_border)
+            return text, 1
 
         if not sys.stdin.isatty():
             text = input(self.get_input_prompt(with_borders=True))
-            print(self.get_input_bottom_border())
-            return text, 3
+            bottom_border = self.get_input_bottom_border()
+            if bottom_border:
+                print(bottom_border)
+            return text, 1
 
         fd = sys.stdin.fileno()
         old_settings = termios.tcgetattr(fd)
@@ -303,50 +315,85 @@ class ClaudeCodeStyle:
         cursor_col = 0
         rendered_lines = 0
         last_drawn_cursor_line = 0
-        prompt_display_width = 2  # '> ' 或 '| '
+        prompt_display_width = 2  # '> ' 提示符宽度
 
-        purple = self.colors.PURPLE
-        reset = self.colors.RESET
+        padding_above = 1
+        padding_below = 1
+        lines_before_content = 1 + padding_above  # 顶部边线 + 上方内边距
+        anchor_saved = False
 
         def render() -> None:
-            nonlocal rendered_lines, last_drawn_cursor_line
+            nonlocal rendered_lines, last_drawn_cursor_line, anchor_saved
 
+            bg = self.colors.BG_DARK_GRAY
+            fg = self.colors.WHITE
+            prompt_symbol = self.colors.PROMPT
+            reset = self.colors.RESET
+
+            terminal_width = shutil.get_terminal_size().columns
+            body_width = max(terminal_width - prompt_display_width, 0)
+
+            padding_line = f"{bg}{' ' * max(terminal_width, 1)}{reset}"
             separator = self.get_separator()
+
             lines = [separator]
+            if padding_above > 0:
+                lines.extend(padding_line for _ in range(padding_above))
 
-            for idx, line in enumerate(buffer):
-                symbol = self.colors.PROMPT if idx == 0 else "|"
-                prefix = f"{purple}{symbol}{reset} "
-                lines.append(f"{prefix}{line}")
+            for line in buffer:
+                content = line if line else ""
+                content_width = get_display_width(content)
+                padding_width = max(body_width - content_width, 0)
+                padding = " " * padding_width
+                lines.append(f"{bg}{fg}{prompt_symbol} {content}{padding}{reset}")
 
+            if padding_below > 0:
+                lines.extend(padding_line for _ in range(padding_below))
             lines.append(separator)
 
             total_lines = len(lines)
+            clear_lines = max(rendered_lines, total_lines)
 
-            if rendered_lines:
-                sys.stdout.write("\r")
-                sys.stdout.write(f"\033[{last_drawn_cursor_line + 1}A")
-            else:
-                # 与上一条输出保持一个空行间距
+            if not anchor_saved:
+                # 与上一条输出保持一个空行间距，并记录锚点
                 sys.stdout.write("\n")
+                sys.stdout.write("\033[s")
+                anchor_saved = True
+            else:
+                sys.stdout.write("\033[u")
 
-            # 清除旧的输入框区域，避免残影
-            sys.stdout.write("\033[J")
+            if total_lines > rendered_lines:
+                additional = total_lines - rendered_lines
+                for _ in range(additional):
+                    sys.stdout.write("\033[2K\r")
+                    sys.stdout.write("\n")
+                sys.stdout.write("\033[u")
 
-            for line in lines:
+            if clear_lines:
+                for idx in range(clear_lines):
+                    sys.stdout.write("\033[2K\r")
+                    if idx < clear_lines - 1:
+                        sys.stdout.write("\033[B")
+                sys.stdout.write(f"\033[{clear_lines - 1 if clear_lines > 0 else 0}A")
+                sys.stdout.write("\r")
+
+            for index, line in enumerate(lines):
                 sys.stdout.write("\033[2K\r")
                 sys.stdout.write(line)
-                sys.stdout.write("\n")
+                if index < len(lines) - 1:
+                    sys.stdout.write("\n")
 
             rendered_lines = total_lines
 
             # 将光标移动到当前输入位置
-            sys.stdout.write(f"\033[{rendered_lines}F")
-            target_index = 1 + cursor_line  # 跳过上边线
-            if target_index:
-                sys.stdout.write(f"\033[{target_index}E")
+            sys.stdout.write("\033[u")
+            sys.stdout.write(f"\033[{lines_before_content}E")
+            if cursor_line:
+                sys.stdout.write(f"\033[{cursor_line}E")
 
-            sys.stdout.write(f"\033[{prompt_display_width + cursor_col}C")
+            current_line_before_cursor = buffer[cursor_line][:cursor_col]
+            display_col = get_display_width(current_line_before_cursor)
+            sys.stdout.write(f"\033[{prompt_display_width + display_col}C")
             sys.stdout.flush()
             last_drawn_cursor_line = cursor_line
 
@@ -385,9 +432,55 @@ class ClaudeCodeStyle:
                     cursor_col = 0
                     render()
                     continue
-                if char == "\x1b":  # Escape 序列（如方向键），直接忽略
-                    # 尝试吞掉后续两个字符（标准 ANSI 序列长度）
-                    sys.stdin.read(2)
+                if char == "\x1b":  # Escape 序列（方向键等）
+                    seq_first = sys.stdin.read(1)
+                    if not seq_first:
+                        continue
+
+                    final_char = ""
+                    if seq_first == "[":
+                        params = ""
+                        while True:
+                            seq_char = sys.stdin.read(1)
+                            if not seq_char:
+                                break
+                            if seq_char.isalpha():
+                                final_char = seq_char
+                                break
+                            params += seq_char
+                    else:
+                        continue
+
+                    if final_char == "D":  # 左箭头
+                        if cursor_col > 0:
+                            cursor_col -= 1
+                        elif cursor_line > 0:
+                            cursor_line -= 1
+                            cursor_col = len(buffer[cursor_line])
+                        render()
+                        continue
+                    if final_char == "C":  # 右箭头
+                        line = buffer[cursor_line]
+                        if cursor_col < len(line):
+                            cursor_col += 1
+                        elif cursor_line < len(buffer) - 1:
+                            cursor_line += 1
+                            cursor_col = 0
+                        render()
+                        continue
+                    if final_char == "A":  # 上箭头
+                        if cursor_line > 0:
+                            cursor_line -= 1
+                            cursor_col = min(cursor_col, len(buffer[cursor_line]))
+                            render()
+                        continue
+                    if final_char == "B":  # 下箭头
+                        if cursor_line < len(buffer) - 1:
+                            cursor_line += 1
+                            cursor_col = min(cursor_col, len(buffer[cursor_line]))
+                            render()
+                        continue
+                    # 其他 ESC 序列直接忽略
                     continue
 
                 # 可打印字符
@@ -404,7 +497,8 @@ class ClaudeCodeStyle:
         # 最终将光标移动到输入框下方
         if rendered_lines:
             sys.stdout.write("\r")
-            lines_down = rendered_lines - 1 - cursor_line
+            current_index = lines_before_content + cursor_line
+            lines_down = rendered_lines - (current_index + 1)
             if lines_down > 0:
                 sys.stdout.write(f"\033[{lines_down}B")
             sys.stdout.write("\r")

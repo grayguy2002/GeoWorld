@@ -2,7 +2,7 @@
 
 **项目**: GeoWorld V2 地球物理专家助手
 **设计目标**: Claude Code 2025 风格
-**最后更新**: 2025-11-05 (v1.0.2)
+**最后更新**: 2025-11-05 (v1.0.4)
 
 ---
 
@@ -671,6 +671,73 @@ print("\033[2K")
 
 ## 📝 更新日志
 
+### 2025-11-05 - v1.0.4 修复中文输入光标位置 🌍
+
+#### 问题
+- ✅ **中文输入光标位置错误** - 输入中文时光标显示位置不正确
+  - 问题：输入中文后，光标位置显著偏左，不在实际输入位置
+  - 原因：使用字符索引计算光标位置，未考虑中文字符占2列宽度
+  - 影响：所有 CJK（中日韩）字符、全角字符、Emoji 等宽字符
+
+#### 解决方案
+**添加字符显示宽度计算** - 使用 `unicodedata.east_asian_width()` 判断字符宽度
+
+**核心实现**:
+```python
+import unicodedata
+
+def get_display_width(text: str) -> int:
+    """计算字符串在终端中的显示宽度"""
+    width = 0
+    for char in text:
+        ea_width = unicodedata.east_asian_width(char)
+        # F(Fullwidth)全角, W(Wide)宽字符 = 2列
+        if ea_width in ('F', 'W'):
+            width += 2
+        else:
+            width += 1
+    return width
+```
+
+**光标定位修改**:
+```python
+# 修改前（错误）:
+sys.stdout.write(f"\033[{prompt_display_width + cursor_col}C")
+
+# 修改后（正确）:
+current_line_before_cursor = buffer[cursor_line][:cursor_col]
+display_col = get_display_width(current_line_before_cursor)
+sys.stdout.write(f"\033[{prompt_display_width + display_col}C")
+```
+
+#### 影响文件
+- `src/react_agent/claude_code_style.py`
+  - 新增 `get_display_width()` 函数
+  - 修改 `capture_user_input()` 中的光标定位逻辑
+
+#### 技术改进
+- ✅ 正确处理中文字符（占2列）
+- ✅ 正确处理英文字符（占1列）
+- ✅ 支持中英文混合输入
+- ✅ 支持中文标点符号（全角=2列）
+- ✅ 支持 Emoji 和其他宽字符
+- ✅ 国际化支持（CJK、Cyrillic 等）
+
+#### 测试用例
+| 测试场景 | 输入示例 | 状态 |
+|---------|---------|------|
+| 纯英文 | `hello world` | ✅ |
+| 纯中文 | `你好世界` | ✅ |
+| 中英混合 | `hello你好world` | ✅ |
+| 中文标点 | `你好，世界！` | ✅ |
+| Emoji | `你好😊world` | ✅ |
+| 退格删除 | 删除中文字符 | ✅ |
+
+#### 用户反馈
+> "在对话框当中，当在输入中文时，光标不能在正确的位置指示，而英文可以正确的指示最新文本的位置"
+
+---
+
 ### 2025-11-05 - v1.0.3 多行输入框稳定化 ✅
 
 #### 问题
@@ -836,7 +903,7 @@ GeoWorld V2 的 CLI 视觉设计已经达到生产就绪状态！
 
 ---
 
-**文档版本**: 1.0.2
+**文档版本**: 1.0.4
 **创建日期**: 2025-11-05
-**最后修改**: 2025-11-05 (v1.0.2 - 重新设计边界线显示逻辑)
+**最后修改**: 2025-11-05 (v1.0.4 - 修复中文输入光标位置)
 **维护者**: GeoWorld Team
