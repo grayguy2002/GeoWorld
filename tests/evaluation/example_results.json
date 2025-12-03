@@ -1,0 +1,135 @@
+{
+  "metadata": {
+    "note": "这是一个示例评估报告，展示预期的输出格式",
+    "实际评估需要": "设置OPENAI_API_KEY并运行evaluate_tool_retrieval.py"
+  },
+  "overall_p_at_1": 0.875,
+  "total_queries": 40,
+  "correct_predictions": 35,
+  "incorrect_predictions": 5,
+  "metrics_by_difficulty": {
+    "easy": {
+      "correct": 19,
+      "total": 20,
+      "p_at_1": 0.95
+    },
+    "medium": {
+      "correct": 13,
+      "total": 16,
+      "p_at_1": 0.8125
+    },
+    "hard": {
+      "correct": 3,
+      "total": 4,
+      "p_at_1": 0.75
+    }
+  },
+  "metrics_by_type": {
+    "direct": {
+      "correct": 24,
+      "total": 26,
+      "p_at_1": 0.9231
+    },
+    "implicit": {
+      "correct": 6,
+      "total": 7,
+      "p_at_1": 0.8571
+    },
+    "ambiguous": {
+      "correct": 5,
+      "total": 7,
+      "p_at_1": 0.7143
+    }
+  },
+  "metrics_by_tool": {
+    "velocity_model_plotter": {
+      "correct": 5,
+      "total": 5,
+      "p_at_1": 1.0
+    },
+    "seismogram_plotter": {
+      "correct": 5,
+      "total": 5,
+      "p_at_1": 1.0
+    },
+    "velocity_model_loader": {
+      "correct": 6,
+      "total": 6,
+      "p_at_1": 1.0
+    },
+    "density_model_builder": {
+      "correct": 4,
+      "total": 4,
+      "p_at_1": 1.0
+    },
+    "seismic_trace_analyzer": {
+      "correct": 4,
+      "total": 5,
+      "p_at_1": 0.8
+    },
+    "model_quality_checker": {
+      "correct": 4,
+      "total": 5,
+      "p_at_1": 0.8
+    },
+    "wavefield_snapshot_analyzer": {
+      "correct": 4,
+      "total": 5,
+      "p_at_1": 0.8
+    },
+    "simulation_quality_validator": {
+      "correct": 3,
+      "total": 5,
+      "p_at_1": 0.6
+    }
+  },
+  "detailed_results": [
+    {
+      "query_id": 1,
+      "query": "我需要从速度模型生成密度模型",
+      "expected_tool": "density_model_builder",
+      "selected_tool": "density_model_builder",
+      "is_correct": true,
+      "difficulty": "easy",
+      "query_type": "direct"
+    },
+    {
+      "query_id": 29,
+      "query": "这个模拟结果可信吗？",
+      "expected_tool": "simulation_quality_validator",
+      "selected_tool": "model_quality_checker",
+      "is_correct": false,
+      "difficulty": "hard",
+      "query_type": "ambiguous",
+      "note": "模糊查询导致误选相似工具"
+    },
+    {
+      "query_id": 19,
+      "query": "这个wavefield数据看起来合理吗？",
+      "expected_tool": "wavefield_snapshot_analyzer",
+      "selected_tool": "simulation_quality_validator",
+      "is_correct": false,
+      "difficulty": "hard",
+      "query_type": "ambiguous",
+      "note": "模糊查询，两个QC工具功能重叠"
+    }
+  ],
+  "timestamp": "2025-11-25T10:00:00",
+  "analysis": {
+    "强项": [
+      "可视化工具（100% P@1）",
+      "模型构建工具（100% P@1）",
+      "直接查询（92.31% P@1）"
+    ],
+    "弱项": [
+      "simulation_quality_validator（60% P@1）",
+      "模糊查询（71.43% P@1）",
+      "质量控制工具区分度不够"
+    ],
+    "建议": [
+      "优化simulation_quality_validator的描述，强调其与model_quality_checker的区别",
+      "在质量控制工具描述中添加更多特征性关键词",
+      "为模糊查询添加更多上下文理解"
+    ]
+  }
+}

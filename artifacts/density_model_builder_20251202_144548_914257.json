@@ -1,0 +1,50 @@
+{
+  "artifact_id": "density_model_builder_20251202_144548_914257",
+  "artifact_type": "density_model_builder",
+  "created_at": "2025-12-02T14:45:48.373905",
+  "summary": "密度模型",
+  "full_data": {
+    "status": "success",
+    "results": {
+      "densities": [
+        2070.409423828125,
+        2291.28515625,
+        2462.145751953125,
+        979.0362548828125,
+        1164.2769775390625
+      ],
+      "thicknesses": [
+        500.0,
+        500.0,
+        500.0,
+        500.0,
+        500.0
+      ],
+      "depths": [
+        0.0,
+        500.0,
+        1000.0,
+        1500.0,
+        2000.0,
+        2500.0
+      ],
+      "num_layers": 5,
+      "total_depth": 2500.0
+    },
+    "statistics": {
+      "min": 979.0362548828125,
+      "max": 2462.145751953125,
+      "mean": 1793.4306640625,
+      "std": 605.1163330078125,
+      "shape": [
+        5
+      ]
+    },
+    "relation": "gardner",
+    "interpretation": "✅ 密度模型构建成功\n\n📊 统计信息：\n   - 密度范围：979 - 2462 kg/m3\n   - 平均密度：1793 kg/m3\n   - 标准差：605.1 kg/m3\n   - 层数：5\n\n🔬 关系式：Gardner's relation\n\n💡 物理含义：\n   - 密度与速度正相关\n   - 典型沉积岩：2000-2500 kg/m³\n   - 典型基岩：2500-3000 kg/m³\n\n📝 使用说明：\n   - 可视化: velocity_model_plotter(model_json=json.dumps(results字段))\n   - 质量检查: model_quality_checker(model_json=json.dumps(results字段))\n\n⚠️ **重要警告**:\n   - 不要添加 'nx', 'nz' 等字段\n   - 不要修改 'densities' 为嵌套列表 [[...]]\n   - 直接使用 results 字段，不做任何转换！\n"
+  },
+  "metadata": {
+    "step_id": "step_2_density",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

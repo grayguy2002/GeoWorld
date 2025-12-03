@@ -1,0 +1,25 @@
+{
+  "artifact_id": "initial_params_20251202_153308_806593",
+  "artifact_type": "initial_params",
+  "created_at": "2025-12-02T15:33:08.111769",
+  "summary": "initial_params: layer_velocities, layer_thicknesses",
+  "full_data": {
+    "layer_velocities": [
+      2000,
+      3000,
+      4000,
+      100,
+      200
+    ],
+    "layer_thicknesses": [
+      500,
+      500,
+      500,
+      500,
+      500
+    ]
+  },
+  "metadata": {
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

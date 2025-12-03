@@ -1,0 +1,24 @@
+{
+  "artifact_id": "initial_params_20251202_162824_de6ef9",
+  "artifact_type": "initial_params",
+  "created_at": "2025-12-02T16:28:24.408980",
+  "summary": "initial_params: layer_velocities, layer_thicknesses, source_frequency, n_receivers, record_length",
+  "full_data": {
+    "layer_velocities": [
+      2000,
+      3000,
+      4000
+    ],
+    "layer_thicknesses": [
+      100,
+      200,
+      300
+    ],
+    "source_frequency": 30,
+    "n_receivers": 5,
+    "record_length": 2
+  },
+  "metadata": {
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

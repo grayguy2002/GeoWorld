@@ -1,0 +1,32 @@
+{
+  "artifact_id": "velocity_model_builder_20251202_142534_21e112",
+  "artifact_type": "velocity_model_builder",
+  "created_at": "2025-12-02T14:25:34.550944",
+  "summary": "0层速度模型",
+  "full_data": {
+    "status": "success",
+    "results": {
+      "velocities": [
+        2000,
+        3000,
+        4000
+      ],
+      "thicknesses": [
+        100,
+        200,
+        300
+      ],
+      "depths": [
+        0,
+        100,
+        300,
+        600
+      ],
+      "num_layers": 3
+    },
+    "interpretation": "成功构建 3 层速度模型"
+  },
+  "metadata": {
+    "step_id": "step_1_velocity"
+  }
+}

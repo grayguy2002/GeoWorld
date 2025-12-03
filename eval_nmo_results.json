@@ -1,0 +1,76 @@
+[
+  {
+    "test_id": "nmo_001_theory",
+    "pass": false,
+    "error": "Recursion limit of 25 reached without hitting a stop condition. You can increase the limit by setting the `recursion_limit` config key.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/GRAPH_RECURSION_LIMIT"
+  },
+  {
+    "test_id": "nmo_002_simulation",
+    "test_name": "数据模拟任务",
+    "pass": true,
+    "scores": {
+      "knowledge": 1.0,
+      "tool_usage": 1.0,
+      "success_criteria": 1.0,
+      "total": 1.0
+    },
+    "details": {
+      "tools_called": [
+        "simulate_seismic_cmp_gather",
+        "visualize_seismic_gather"
+      ]
+    },
+    "response_time": 20.20710778236389
+  },
+  {
+    "test_id": "nmo_003_correction",
+    "test_name": "NMO 校正执行",
+    "pass": true,
+    "scores": {
+      "knowledge": 0.5,
+      "tool_usage": 0.6666666666666666,
+      "success_criteria": 1.0,
+      "total": 0.75
+    },
+    "details": {
+      "tools_called": [
+        "apply_nmo_correction",
+        "visualize_seismic_gather"
+      ]
+    },
+    "response_time": 29.034727811813354
+  },
+  {
+    "test_id": "nmo_004_complex",
+    "test_name": "复杂综合任务",
+    "pass": false,
+    "scores": {
+      "knowledge": 0.25,
+      "tool_usage": 0.25,
+      "success_criteria": 1.0,
+      "total": 0.55
+    },
+    "details": {
+      "tools_called": [
+        "seismic_forward_modeling",
+        "apply_nmo_correction"
+      ]
+    },
+    "response_time": 29.46984100341797
+  },
+  {
+    "test_id": "nmo_005_troubleshooting",
+    "test_name": "问题诊断任务",
+    "pass": false,
+    "scores": {
+      "knowledge": 0.3333333333333333,
+      "tool_usage": 0.0,
+      "success_criteria": 1.0,
+      "total": 0.5
+    },
+    "details": {
+      "tools_called": []
+    },
+    "response_time": 14.638895750045776
+  }
+]

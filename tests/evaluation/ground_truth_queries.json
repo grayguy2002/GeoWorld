@@ -1,0 +1,516 @@
+{
+  "version": "1.0.0",
+  "description": "GeoWorld V2 工具推荐评估数据集",
+  "created_at": "2025-11-21",
+  "total_queries": 50,
+  "category_distribution": {
+    "gravity": 8,
+    "seismic": 15,
+    "data_processing": 8,
+    "knowledge": 10,
+    "mixed": 5,
+    "edge_cases": 4
+  },
+  "queries": [
+    {
+      "id": 1,
+      "query": "计算重力异常，我有一个球体模型，半径100米，密度差0.5g/cm³",
+      "query_en": "Calculate gravity anomaly for sphere model with 100m radius and 0.5g/cm³ density contrast",
+      "expected_tools": ["gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"gravity_field_modeling": 1.0},
+      "difficulty": "easy",
+      "tags": ["gravity", "forward_modeling", "sphere"]
+    },
+    {
+      "id": 2,
+      "query": "进行重力场正演计算",
+      "query_en": "Perform gravity field forward modeling",
+      "expected_tools": ["gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"gravity_field_modeling": 1.0},
+      "difficulty": "easy",
+      "tags": ["gravity", "forward_modeling"]
+    },
+    {
+      "id": 3,
+      "query": "计算棱柱体的重力响应",
+      "query_en": "Calculate gravity response of a prism",
+      "expected_tools": ["gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"gravity_field_modeling": 1.0},
+      "difficulty": "easy",
+      "tags": ["gravity", "prism"]
+    },
+    {
+      "id": 4,
+      "query": "模拟矿体引起的重力异常分布",
+      "query_en": "Simulate gravity anomaly distribution caused by ore body",
+      "expected_tools": ["gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"gravity_field_modeling": 1.0},
+      "difficulty": "medium",
+      "tags": ["gravity", "ore_body", "anomaly"]
+    },
+    {
+      "id": 5,
+      "query": "布格重力异常是怎么计算的",
+      "query_en": "How is Bouguer gravity anomaly calculated",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0, "gravity_field_modeling": 0.3},
+      "difficulty": "medium",
+      "tags": ["gravity", "bouguer", "knowledge"]
+    },
+    {
+      "id": 6,
+      "query": "计算圆柱体的重力效应",
+      "query_en": "Calculate gravity effect of cylinder",
+      "expected_tools": ["gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"gravity_field_modeling": 1.0},
+      "difficulty": "easy",
+      "tags": ["gravity", "cylinder"]
+    },
+    {
+      "id": 7,
+      "query": "地下管道的重力探测模拟",
+      "query_en": "Gravity detection simulation for underground pipeline",
+      "expected_tools": ["gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"gravity_field_modeling": 1.0},
+      "difficulty": "medium",
+      "tags": ["gravity", "pipeline", "detection"]
+    },
+    {
+      "id": 8,
+      "query": "gravity forward modeling for a buried sphere",
+      "query_en": "Gravity forward modeling for a buried sphere",
+      "expected_tools": ["gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"gravity_field_modeling": 1.0},
+      "difficulty": "easy",
+      "tags": ["gravity", "sphere", "english"]
+    },
+    {
+      "id": 9,
+      "query": "模拟CMP道集并应用NMO校正",
+      "query_en": "Simulate CMP gather and apply NMO correction",
+      "expected_tools": ["simulate_seismic_cmp_gather", "apply_nmo_correction"],
+      "expected_category": "seismic",
+      "relevance_scores": {"simulate_seismic_cmp_gather": 1.0, "apply_nmo_correction": 1.0},
+      "difficulty": "medium",
+      "tags": ["seismic", "cmp", "nmo"]
+    },
+    {
+      "id": 10,
+      "query": "生成地震CMP道集数据",
+      "query_en": "Generate seismic CMP gather data",
+      "expected_tools": ["simulate_seismic_cmp_gather"],
+      "expected_category": "seismic",
+      "relevance_scores": {"simulate_seismic_cmp_gather": 1.0},
+      "difficulty": "easy",
+      "tags": ["seismic", "cmp"]
+    },
+    {
+      "id": 11,
+      "query": "对道集进行NMO动校正",
+      "query_en": "Apply NMO correction to gather",
+      "expected_tools": ["apply_nmo_correction"],
+      "expected_category": "seismic",
+      "relevance_scores": {"apply_nmo_correction": 1.0},
+      "difficulty": "easy",
+      "tags": ["seismic", "nmo"]
+    },
+    {
+      "id": 12,
+      "query": "地震波形正演模拟，三层速度模型",
+      "query_en": "Seismic waveform forward modeling with three-layer velocity model",
+      "expected_tools": ["seismic_forward_modeling"],
+      "expected_category": "seismic",
+      "relevance_scores": {"seismic_forward_modeling": 1.0},
+      "difficulty": "easy",
+      "tags": ["seismic", "forward_modeling"]
+    },
+    {
+      "id": 13,
+      "query": "计算反射波时距曲线",
+      "query_en": "Calculate reflection wave travel time curve",
+      "expected_tools": ["seismic_forward_modeling"],
+      "expected_category": "seismic",
+      "relevance_scores": {"seismic_forward_modeling": 1.0, "simulate_seismic_cmp_gather": 0.5},
+      "difficulty": "medium",
+      "tags": ["seismic", "travel_time"]
+    },
+    {
+      "id": 14,
+      "query": "可视化地震道集",
+      "query_en": "Visualize seismic gather",
+      "expected_tools": ["visualize_seismic_gather"],
+      "expected_category": "seismic",
+      "relevance_scores": {"visualize_seismic_gather": 1.0},
+      "difficulty": "easy",
+      "tags": ["seismic", "visualization"]
+    },
+    {
+      "id": 15,
+      "query": "用wiggle方式显示地震数据",
+      "query_en": "Display seismic data using wiggle mode",
+      "expected_tools": ["visualize_seismic_gather"],
+      "expected_category": "seismic",
+      "relevance_scores": {"visualize_seismic_gather": 1.0},
+      "difficulty": "easy",
+      "tags": ["seismic", "visualization", "wiggle"]
+    },
+    {
+      "id": 16,
+      "query": "生成合成地震记录",
+      "query_en": "Generate synthetic seismic record",
+      "expected_tools": ["seismic_forward_modeling"],
+      "expected_category": "seismic",
+      "relevance_scores": {"seismic_forward_modeling": 1.0, "simulate_seismic_cmp_gather": 0.7},
+      "difficulty": "easy",
+      "tags": ["seismic", "synthetic"]
+    },
+    {
+      "id": 17,
+      "query": "进行地震数据速度分析",
+      "query_en": "Perform seismic data velocity analysis",
+      "expected_tools": ["apply_nmo_correction", "simulate_seismic_cmp_gather"],
+      "expected_category": "seismic",
+      "relevance_scores": {"apply_nmo_correction": 0.8, "simulate_seismic_cmp_gather": 0.8},
+      "difficulty": "medium",
+      "tags": ["seismic", "velocity_analysis"]
+    },
+    {
+      "id": 18,
+      "query": "seismic forward modeling",
+      "query_en": "Seismic forward modeling",
+      "expected_tools": ["seismic_forward_modeling"],
+      "expected_category": "seismic",
+      "relevance_scores": {"seismic_forward_modeling": 1.0},
+      "difficulty": "easy",
+      "tags": ["seismic", "english"]
+    },
+    {
+      "id": 19,
+      "query": "模拟水平层状介质的地震响应",
+      "query_en": "Simulate seismic response of horizontal layered medium",
+      "expected_tools": ["seismic_forward_modeling"],
+      "expected_category": "seismic",
+      "relevance_scores": {"seismic_forward_modeling": 1.0},
+      "difficulty": "medium",
+      "tags": ["seismic", "layered_medium"]
+    },
+    {
+      "id": 20,
+      "query": "calculate NMO correction time shift",
+      "query_en": "Calculate NMO correction time shift",
+      "expected_tools": ["apply_nmo_correction"],
+      "expected_category": "seismic",
+      "relevance_scores": {"apply_nmo_correction": 1.0},
+      "difficulty": "easy",
+      "tags": ["seismic", "nmo", "english"]
+    },
+    {
+      "id": 21,
+      "query": "地震道集叠加处理",
+      "query_en": "Seismic gather stacking processing",
+      "expected_tools": ["apply_nmo_correction", "visualize_seismic_gather"],
+      "expected_category": "seismic",
+      "relevance_scores": {"apply_nmo_correction": 0.9, "visualize_seismic_gather": 0.5},
+      "difficulty": "medium",
+      "tags": ["seismic", "stacking"]
+    },
+    {
+      "id": 22,
+      "query": "地震勘探中的多次波问题",
+      "query_en": "Multiple wave issues in seismic exploration",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "medium",
+      "tags": ["seismic", "multiples", "knowledge"]
+    },
+    {
+      "id": 23,
+      "query": "使用30Hz雷克子波进行正演",
+      "query_en": "Forward modeling with 30Hz Ricker wavelet",
+      "expected_tools": ["seismic_forward_modeling"],
+      "expected_category": "seismic",
+      "relevance_scores": {"seismic_forward_modeling": 1.0},
+      "difficulty": "medium",
+      "tags": ["seismic", "wavelet", "ricker"]
+    },
+    {
+      "id": 24,
+      "query": "对数据进行低通滤波",
+      "query_en": "Apply lowpass filter to data",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "easy",
+      "tags": ["data_processing", "filter", "lowpass"]
+    },
+    {
+      "id": 25,
+      "query": "数据归一化处理",
+      "query_en": "Data normalization processing",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "easy",
+      "tags": ["data_processing", "normalization"]
+    },
+    {
+      "id": 26,
+      "query": "去除数据中的线性趋势",
+      "query_en": "Remove linear trend from data",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "easy",
+      "tags": ["data_processing", "detrend"]
+    },
+    {
+      "id": 27,
+      "query": "apply bandpass filter 10-50 Hz",
+      "query_en": "Apply bandpass filter 10-50 Hz",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "easy",
+      "tags": ["data_processing", "filter", "bandpass", "english"]
+    },
+    {
+      "id": 28,
+      "query": "压制数据中的噪声",
+      "query_en": "Suppress noise in data",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "medium",
+      "tags": ["data_processing", "noise", "suppression"]
+    },
+    {
+      "id": 29,
+      "query": "信号处理和滤波操作",
+      "query_en": "Signal processing and filtering operations",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "easy",
+      "tags": ["data_processing", "signal", "filter"]
+    },
+    {
+      "id": 30,
+      "query": "高通滤波去除低频噪声",
+      "query_en": "Highpass filter to remove low frequency noise",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "easy",
+      "tags": ["data_processing", "filter", "highpass"]
+    },
+    {
+      "id": 31,
+      "query": "数据预处理流程",
+      "query_en": "Data preprocessing workflow",
+      "expected_tools": ["geophysical_data_processing"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0},
+      "difficulty": "medium",
+      "tags": ["data_processing", "preprocessing"]
+    },
+    {
+      "id": 32,
+      "query": "什么是NMO校正",
+      "query_en": "What is NMO correction",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "easy",
+      "tags": ["knowledge", "nmo", "concept"]
+    },
+    {
+      "id": 33,
+      "query": "解释一下地震波的传播原理",
+      "query_en": "Explain the principles of seismic wave propagation",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "easy",
+      "tags": ["knowledge", "seismic", "wave"]
+    },
+    {
+      "id": 34,
+      "query": "重力勘探的基本原理是什么",
+      "query_en": "What are the basic principles of gravity exploration",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "easy",
+      "tags": ["knowledge", "gravity", "principles"]
+    },
+    {
+      "id": 35,
+      "query": "如何进行速度分析",
+      "query_en": "How to perform velocity analysis",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0, "apply_nmo_correction": 0.5},
+      "difficulty": "medium",
+      "tags": ["knowledge", "velocity", "analysis"]
+    },
+    {
+      "id": 36,
+      "query": "explain Bouguer anomaly",
+      "query_en": "Explain Bouguer anomaly",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "easy",
+      "tags": ["knowledge", "gravity", "bouguer", "english"]
+    },
+    {
+      "id": 37,
+      "query": "地球物理数据处理的常用方法有哪些",
+      "query_en": "What are the common methods for geophysical data processing",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "medium",
+      "tags": ["knowledge", "data_processing", "methods"]
+    },
+    {
+      "id": 38,
+      "query": "CMP道集的概念和用途",
+      "query_en": "Concept and use of CMP gather",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "easy",
+      "tags": ["knowledge", "cmp", "concept"]
+    },
+    {
+      "id": 39,
+      "query": "什么是动校正拉伸",
+      "query_en": "What is NMO stretch",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "medium",
+      "tags": ["knowledge", "nmo", "stretch"]
+    },
+    {
+      "id": 40,
+      "query": "层状介质的波场特征",
+      "query_en": "Wave field characteristics of layered medium",
+      "expected_tools": ["query_geophysical_knowledge"],
+      "expected_category": "knowledge",
+      "relevance_scores": {"query_geophysical_knowledge": 1.0},
+      "difficulty": "medium",
+      "tags": ["knowledge", "seismic", "layered"]
+    },
+    {
+      "id": 41,
+      "query": "计算地震反射并显示结果",
+      "query_en": "Calculate seismic reflection and display results",
+      "expected_tools": ["seismic_forward_modeling", "visualize_seismic_gather"],
+      "expected_category": "seismic",
+      "relevance_scores": {"seismic_forward_modeling": 1.0, "visualize_seismic_gather": 0.8},
+      "difficulty": "medium",
+      "tags": ["mixed", "seismic", "visualization"]
+    },
+    {
+      "id": 42,
+      "query": "先生成CMP道集，然后进行NMO校正，最后可视化结果",
+      "query_en": "First generate CMP gather, then apply NMO correction, finally visualize results",
+      "expected_tools": ["simulate_seismic_cmp_gather", "apply_nmo_correction", "visualize_seismic_gather"],
+      "expected_category": "seismic",
+      "relevance_scores": {"simulate_seismic_cmp_gather": 1.0, "apply_nmo_correction": 1.0, "visualize_seismic_gather": 0.9},
+      "difficulty": "hard",
+      "tags": ["mixed", "workflow", "seismic"]
+    },
+    {
+      "id": 43,
+      "query": "对地震数据进行滤波处理后可视化",
+      "query_en": "Filter seismic data then visualize",
+      "expected_tools": ["geophysical_data_processing", "visualize_seismic_gather"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 1.0, "visualize_seismic_gather": 0.8},
+      "difficulty": "medium",
+      "tags": ["mixed", "filter", "visualization"]
+    },
+    {
+      "id": 44,
+      "query": "想了解重力异常计算方法并进行一个简单的计算",
+      "query_en": "Want to learn about gravity anomaly calculation method and do a simple calculation",
+      "expected_tools": ["query_geophysical_knowledge", "gravity_field_modeling"],
+      "expected_category": "gravity",
+      "relevance_scores": {"query_geophysical_knowledge": 0.8, "gravity_field_modeling": 1.0},
+      "difficulty": "medium",
+      "tags": ["mixed", "knowledge", "gravity"]
+    },
+    {
+      "id": 45,
+      "query": "综合分析地震数据质量",
+      "query_en": "Comprehensive analysis of seismic data quality",
+      "expected_tools": ["geophysical_data_processing", "visualize_seismic_gather"],
+      "expected_category": "data_processing",
+      "relevance_scores": {"geophysical_data_processing": 0.9, "visualize_seismic_gather": 0.9},
+      "difficulty": "medium",
+      "tags": ["mixed", "quality", "analysis"]
+    },
+    {
+      "id": 46,
+      "query": "你好",
+      "query_en": "Hello",
+      "expected_tools": [],
+      "expected_category": "none",
+      "relevance_scores": {},
+      "difficulty": "edge",
+      "tags": ["edge_case", "greeting"]
+    },
+    {
+      "id": 47,
+      "query": "使用默认值",
+      "query_en": "Use default values",
+      "expected_tools": [],
+      "expected_category": "context_dependent",
+      "relevance_scores": {},
+      "difficulty": "edge",
+      "tags": ["edge_case", "context", "default"]
+    },
+    {
+      "id": 48,
+      "query": "asdfghjkl",
+      "query_en": "asdfghjkl",
+      "expected_tools": [],
+      "expected_category": "none",
+      "relevance_scores": {},
+      "difficulty": "edge",
+      "tags": ["edge_case", "gibberish"]
+    },
+    {
+      "id": 49,
+      "query": "帮我计算一下",
+      "query_en": "Help me calculate",
+      "expected_tools": [],
+      "expected_category": "ambiguous",
+      "relevance_scores": {},
+      "difficulty": "edge",
+      "tags": ["edge_case", "ambiguous"]
+    },
+    {
+      "id": 50,
+      "query": "磁法勘探异常计算",
+      "query_en": "Magnetic exploration anomaly calculation",
+      "expected_tools": [],
+      "expected_category": "unsupported",
+      "relevance_scores": {"gravity_field_modeling": 0.2},
+      "difficulty": "edge",
+      "tags": ["edge_case", "unsupported", "magnetic"]
+    }
+  ]
+}

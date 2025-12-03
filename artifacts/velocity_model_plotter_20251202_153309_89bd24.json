@@ -1,0 +1,39 @@
+{
+  "artifact_id": "velocity_model_plotter_20251202_153309_89bd24",
+  "artifact_type": "velocity_model_plotter",
+  "created_at": "2025-12-02T15:33:09.393658",
+  "summary": "可视化完成",
+  "full_data": {
+    "status": "success",
+    "model_type": "density",
+    "output_path": "/mnt/c/Users/盖/Desktop/Projects/MAS/GeoWorld/v2/outputs/visualizations/density_model_20251202_153308.png",
+    "model_info": {
+      "shape": [
+        1000,
+        100
+      ],
+      "nx": 100,
+      "nz": 1000,
+      "dx": 25.0,
+      "dz": 2.5,
+      "width_m": 2500.0,
+      "depth_m": 2500.0
+    },
+    "statistics": {
+      "min": 979.0362548828125,
+      "max": 2462.145751953125,
+      "mean": 1793.430712890625,
+      "std": 605.1163214613032
+    },
+    "plot_info": {
+      "colormap": "jet",
+      "title": "密度模型",
+      "dpi": 150
+    },
+    "interpretation": "✅ Density 模型可视化完成\n\n📐 模型尺寸：\n   - 网格：1000 × 100 (nz × nx)\n   - 物理尺寸：2500m × 2500m\n   - 网格间距：dx=25.0m, dz=2.5m\n\n📊 模型统计：\n   - 最小值：979.04\n   - 最大值：2462.15\n   - 平均值：1793.43\n   - 标准差：605.12\n\n💾 图像信息：\n   - 保存路径：/mnt/c/Users/盖/Desktop/Projects/MAS/GeoWorld/v2/outputs/visualizations/density_model_20251202_153308.png\n   - 颜色映射：jet\n   - 图像尺寸：1500×900像素（150 DPI）\n"
+  },
+  "metadata": {
+    "step_id": "step_5_viz_density",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

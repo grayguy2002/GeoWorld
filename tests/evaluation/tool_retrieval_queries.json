@@ -1,0 +1,337 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "created_date": "2025-11-25",
+    "description": "Evaluation dataset for GeoWorld v2 tool retrieval system (P@1 optimization)",
+    "total_queries": 40,
+    "tool_coverage": 9,
+    "query_distribution": {
+      "model_builders": 10,
+      "wavefield_analysis": 10,
+      "quality_control": 10,
+      "visualization": 10
+    }
+  },
+  "queries": [
+    {
+      "id": 1,
+      "query": "我需要从速度模型生成密度模型",
+      "expected_tool": "density_model_builder",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["速度", "密度", "生成"]
+    },
+    {
+      "id": 2,
+      "query": "用Gardner关系计算密度",
+      "expected_tool": "density_model_builder",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["Gardner", "密度", "计算"]
+    },
+    {
+      "id": 3,
+      "query": "如何将vp转换为rho？",
+      "expected_tool": "density_model_builder",
+      "difficulty": "hard",
+      "query_type": "implicit",
+      "keywords": ["vp", "rho", "转换"]
+    },
+    {
+      "id": 4,
+      "query": "我有速度模型，需要密度信息做AVO分析",
+      "expected_tool": "density_model_builder",
+      "difficulty": "medium",
+      "query_type": "implicit",
+      "keywords": ["速度", "密度", "AVO"]
+    },
+    {
+      "id": 5,
+      "query": "建立一个层状速度模型",
+      "expected_tool": "velocity_model_loader",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["层状", "速度", "模型"]
+    },
+    {
+      "id": 6,
+      "query": "创建3层速度模型用于正演模拟",
+      "expected_tool": "velocity_model_loader",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["3层", "速度", "正演"]
+    },
+    {
+      "id": 7,
+      "query": "加载marmousi标准速度模型",
+      "expected_tool": "velocity_model_loader",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["marmousi", "标准", "加载"]
+    },
+    {
+      "id": 8,
+      "query": "我想要一个均匀速度场，速度是3000m/s",
+      "expected_tool": "velocity_model_loader",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["均匀", "速度场", "3000"]
+    },
+    {
+      "id": 9,
+      "query": "构建一个速度随深度线性增加的模型",
+      "expected_tool": "velocity_model_loader",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["速度", "深度", "线性增加"]
+    },
+    {
+      "id": 10,
+      "query": "我需要准备一个速度模型作为正演建模的输入",
+      "expected_tool": "velocity_model_loader",
+      "difficulty": "medium",
+      "query_type": "implicit",
+      "keywords": ["速度模型", "正演", "输入"]
+    },
+    {
+      "id": 11,
+      "query": "分析这条地震道的频率特征",
+      "expected_tool": "seismic_trace_analyzer",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["地震道", "频率", "特征"]
+    },
+    {
+      "id": 12,
+      "query": "检测地震记录的初至时间",
+      "expected_tool": "seismic_trace_analyzer",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["地震记录", "初至", "时间"]
+    },
+    {
+      "id": 13,
+      "query": "计算这个trace的主频和RMS振幅",
+      "expected_tool": "seismic_trace_analyzer",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["trace", "主频", "RMS振幅"]
+    },
+    {
+      "id": 14,
+      "query": "我想知道这个波形的first break在哪里",
+      "expected_tool": "seismic_trace_analyzer",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["波形", "first break"]
+    },
+    {
+      "id": 15,
+      "query": "分析合成地震记录的质量",
+      "expected_tool": "seismic_trace_analyzer",
+      "difficulty": "medium",
+      "query_type": "implicit",
+      "keywords": ["合成", "地震记录", "质量"]
+    },
+    {
+      "id": 16,
+      "query": "检查波场快照的振幅分布",
+      "expected_tool": "wavefield_snapshot_analyzer",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["波场", "快照", "振幅分布"]
+    },
+    {
+      "id": 17,
+      "query": "分析FDTD模拟的波场传播特征",
+      "expected_tool": "wavefield_snapshot_analyzer",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["FDTD", "波场", "传播"]
+    },
+    {
+      "id": 18,
+      "query": "计算2D波场的能量和最大振幅",
+      "expected_tool": "wavefield_snapshot_analyzer",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["2D", "波场", "能量", "振幅"]
+    },
+    {
+      "id": 19,
+      "query": "这个wavefield数据看起来合理吗？",
+      "expected_tool": "wavefield_snapshot_analyzer",
+      "difficulty": "hard",
+      "query_type": "ambiguous",
+      "keywords": ["wavefield", "合理"]
+    },
+    {
+      "id": 20,
+      "query": "评估声波正演的空间采样是否足够",
+      "expected_tool": "wavefield_snapshot_analyzer",
+      "difficulty": "medium",
+      "query_type": "implicit",
+      "keywords": ["声波正演", "空间采样"]
+    },
+    {
+      "id": 21,
+      "query": "检查速度模型的质量",
+      "expected_tool": "model_quality_checker",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["速度模型", "质量", "检查"]
+    },
+    {
+      "id": 22,
+      "query": "验证这个密度模型是否符合物理规律",
+      "expected_tool": "model_quality_checker",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["密度模型", "物理规律", "验证"]
+    },
+    {
+      "id": 23,
+      "query": "模型QC：速度范围是否合理",
+      "expected_tool": "model_quality_checker",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["模型", "QC", "速度范围"]
+    },
+    {
+      "id": 24,
+      "query": "我的velocity model有什么问题吗？",
+      "expected_tool": "model_quality_checker",
+      "difficulty": "medium",
+      "query_type": "ambiguous",
+      "keywords": ["velocity model", "问题"]
+    },
+    {
+      "id": 25,
+      "query": "在正演之前需要验证模型参数",
+      "expected_tool": "model_quality_checker",
+      "difficulty": "medium",
+      "query_type": "implicit",
+      "keywords": ["正演", "验证", "模型参数"]
+    },
+    {
+      "id": 26,
+      "query": "评估这次数值模拟的质量",
+      "expected_tool": "simulation_quality_validator",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["数值模拟", "质量", "评估"]
+    },
+    {
+      "id": 27,
+      "query": "检查正演结果是否有数值不稳定",
+      "expected_tool": "simulation_quality_validator",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["正演", "数值不稳定", "检查"]
+    },
+    {
+      "id": 28,
+      "query": "验证地震记录模拟的准确性",
+      "expected_tool": "simulation_quality_validator",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["地震记录", "模拟", "准确性"]
+    },
+    {
+      "id": 29,
+      "query": "这个模拟结果可信吗？",
+      "expected_tool": "simulation_quality_validator",
+      "difficulty": "hard",
+      "query_type": "ambiguous",
+      "keywords": ["模拟结果", "可信"]
+    },
+    {
+      "id": 30,
+      "query": "检测FDTD计算中的数值频散",
+      "expected_tool": "simulation_quality_validator",
+      "difficulty": "hard",
+      "query_type": "direct",
+      "keywords": ["FDTD", "数值频散", "检测"]
+    },
+    {
+      "id": 31,
+      "query": "可视化速度模型",
+      "expected_tool": "velocity_model_plotter",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["可视化", "速度模型"]
+    },
+    {
+      "id": 32,
+      "query": "绘制2D速度场的彩色图",
+      "expected_tool": "velocity_model_plotter",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["绘制", "速度场", "彩色图"]
+    },
+    {
+      "id": 33,
+      "query": "生成密度模型的PNG图像",
+      "expected_tool": "velocity_model_plotter",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["密度模型", "PNG", "图像"]
+    },
+    {
+      "id": 34,
+      "query": "我想看看我的velocity model长什么样",
+      "expected_tool": "velocity_model_plotter",
+      "difficulty": "easy",
+      "query_type": "implicit",
+      "keywords": ["velocity model", "看"]
+    },
+    {
+      "id": 35,
+      "query": "用jet colormap显示速度分布",
+      "expected_tool": "velocity_model_plotter",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["jet", "colormap", "速度分布"]
+    },
+    {
+      "id": 36,
+      "query": "画出地震道的wiggle图",
+      "expected_tool": "seismogram_plotter",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["地震道", "wiggle图", "画"]
+    },
+    {
+      "id": 37,
+      "query": "可视化合成地震记录",
+      "expected_tool": "seismogram_plotter",
+      "difficulty": "easy",
+      "query_type": "direct",
+      "keywords": ["可视化", "合成", "地震记录"]
+    },
+    {
+      "id": 38,
+      "query": "生成24道CMP道集的image plot",
+      "expected_tool": "seismogram_plotter",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["24道", "CMP", "image plot"]
+    },
+    {
+      "id": 39,
+      "query": "我想看seismogram的波形和彩色图",
+      "expected_tool": "seismogram_plotter",
+      "difficulty": "medium",
+      "query_type": "implicit",
+      "keywords": ["seismogram", "波形", "彩色图"]
+    },
+    {
+      "id": 40,
+      "query": "绘制接收点记录，要wiggle和image两种形式",
+      "expected_tool": "seismogram_plotter",
+      "difficulty": "medium",
+      "query_type": "direct",
+      "keywords": ["接收点", "wiggle", "image"]
+    }
+  ]
+}

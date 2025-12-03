@@ -1,0 +1,42 @@
+{
+  "artifact_id": "model_quality_checker_20251202_144548_efda04",
+  "artifact_type": "model_quality_checker",
+  "created_at": "2025-12-02T14:45:48.381295",
+  "summary": "质量检查: success (2个问题)",
+  "full_data": {
+    "status": "success",
+    "quality_status": "FAIL",
+    "velocity_statistics": {
+      "min": 100.0,
+      "max": 4000.0,
+      "mean": 1860.0,
+      "std": 1533.1014404296875,
+      "max_gradient_z": 3900.0,
+      "max_gradient_x": 0.0
+    },
+    "density_statistics": {
+      "min": 979.0362548828125,
+      "max": 2462.145751953125,
+      "mean": 1793.4306640625,
+      "velocity_density_correlation": 0.9733939520125063
+    },
+    "checks": {
+      "n_issues": 2,
+      "n_warnings": 1,
+      "n_anomalies": 0
+    },
+    "issues": [
+      "❌ 最小速度过低: 100 m/s < 300 m/s（空气声速）",
+      "❌ 最小密度过低: 979 kg/m³ < 1000 kg/m³（水密度）"
+    ],
+    "warnings": [
+      "⚠️ 层间速度变化过大: 3900 m/s（相邻层）"
+    ],
+    "recommendation": "❌ 模型存在严重问题，需要修正后才能用于模拟",
+    "interpretation": "❌ 模型质量检查完成\n\n📊 速度模型统计：\n   - 范围：100 - 4000 m/s\n   - 平均：1860 m/s\n   - 标准差：1533 m/s\n\n🔍 质量检查结果：\n   - 状态：FAIL\n   - 严重问题：2个\n   - 警告：1个\n   - 异常值：0个\n\n💡 建议：❌ 模型存在严重问题，需要修正后才能用于模拟\n\n❌ 严重问题：\n   ❌ 最小速度过低: 100 m/s < 300 m/s（空气声速）\n   ❌ 最小密度过低: 979 kg/m³ < 1000 kg/m³（水密度）\n⚠️ 警告：\n   ⚠️ 层间速度变化过大: 3900 m/s（相邻层）"
+  },
+  "metadata": {
+    "step_id": "step_3_quality",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

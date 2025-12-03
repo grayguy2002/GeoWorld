@@ -16,6 +16,11 @@ dependencies = [
     "langchain-fireworks>=0.1.7",
     "python-dotenv>=1.0.1",
     "langchain-tavily>=0.1",
+    # Phase 9: Scientific computing and geophysical modeling
+    "numpy>=1.23.0",
+    "scipy>=1.9.0",
+    "matplotlib>=3.5.0",
+    "simpeg>=0.25.0",
 ]
 
 

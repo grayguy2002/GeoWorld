@@ -1,0 +1,37 @@
+{
+  "artifact_id": "model_quality_checker_20251202_162054_053694",
+  "artifact_type": "model_quality_checker",
+  "created_at": "2025-12-02T16:20:54.499291",
+  "summary": "质量检查: success",
+  "full_data": {
+    "status": "success",
+    "quality_status": "PASS",
+    "velocity_statistics": {
+      "min": 2000.0,
+      "max": 4000.0,
+      "mean": 3000.0,
+      "std": 816.49658203125,
+      "max_gradient_z": 1000.0,
+      "max_gradient_x": 0.0
+    },
+    "density_statistics": {
+      "min": 2070.409423828125,
+      "max": 2462.145751953125,
+      "mean": 2274.61328125,
+      "velocity_density_correlation": 0.9972941824844339
+    },
+    "checks": {
+      "n_issues": 0,
+      "n_warnings": 0,
+      "n_anomalies": 0
+    },
+    "issues": [],
+    "warnings": [],
+    "recommendation": "✅ 模型质量良好，可以用于模拟",
+    "interpretation": "✅ 模型质量检查完成\n\n📊 速度模型统计：\n   - 范围：2000 - 4000 m/s\n   - 平均：3000 m/s\n   - 标准差：816 m/s\n\n🔍 质量检查结果：\n   - 状态：PASS\n   - 严重问题：0个\n   - 警告：0个\n   - 异常值：0个\n\n💡 建议：✅ 模型质量良好，可以用于模拟\n"
+  },
+  "metadata": {
+    "step_id": "step_3_quality",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

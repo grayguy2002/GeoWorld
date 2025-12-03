@@ -1,0 +1,19 @@
+{
+  "artifact_id": "test_tool_20251202_142534_b24ec2",
+  "artifact_type": "test_tool",
+  "created_at": "2025-12-02T14:25:34.555954",
+  "summary": "test_tool: velocities, thicknesses, status, interpretation",
+  "full_data": {
+    "velocities": [
+      2000,
+      3000
+    ],
+    "thicknesses": [
+      100,
+      200
+    ],
+    "status": "success",
+    "interpretation": "some text"
+  },
+  "metadata": {}
+}

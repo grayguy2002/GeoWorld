@@ -1,0 +1,35 @@
+{
+  "artifact_id": "seismic_trace_analyzer_20251202_162825_a1d130",
+  "artifact_type": "seismic_trace_analyzer",
+  "created_at": "2025-12-02T16:28:25.749790",
+  "summary": "初至0.10s, 主频30.5Hz, RMS0.022",
+  "full_data": {
+    "status": "success",
+    "trace_info": {
+      "n_samples": 1000,
+      "duration": 2.0,
+      "sampling_rate": 500.0,
+      "dt": 0.002
+    },
+    "amplitude_analysis": {
+      "max_amplitude": 0.2481267750263214,
+      "rms_amplitude": 0.021559767425060272,
+      "peak_to_peak": 0.35611313581466675
+    },
+    "first_break": {
+      "time": 0.1,
+      "sample_index": 50
+    },
+    "frequency_analysis": {
+      "dominant_frequency_hz": 30.5
+    },
+    "energy": {
+      "total_energy": 0.46482357382774353
+    },
+    "interpretation": "✅ 地震道分析完成\n\n📊 波形特征：\n   - 采样点数：1000\n   - 记录长度：2.000 秒\n   - 采样率：500 Hz\n   \n📈 振幅分析：\n   - 最大振幅：0.248127\n   - RMS振幅：0.021560\n   - 峰峰值：0.356113\n   \n⏱️ 初至分析：\n   - 初至时间：0.1000 秒\n   - 初至采样点：50\n   \n🎵 频率分析：\n   - 主频：30.5 Hz\n   - 有效频带：15.2 - 45.8 Hz（估算）\n   \n⚡ 能量分析：\n   - 总能量：4.648236e-01\n"
+  },
+  "metadata": {
+    "step_id": "step_7_trace_analysis",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

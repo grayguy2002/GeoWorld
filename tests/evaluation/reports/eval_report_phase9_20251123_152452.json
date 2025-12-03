@@ -1,0 +1,1533 @@
+{
+  "summary": {
+    "avg_precision_at_3": 0.32666666666666666,
+    "min_precision_at_3": 0.0,
+    "max_precision_at_3": 1.0,
+    "avg_ndcg_at_1": 0.8959999999999999,
+    "min_ndcg_at_1": 0.0,
+    "max_ndcg_at_1": 1.0,
+    "avg_recall_at_5": 0.94,
+    "min_recall_at_5": 0.0,
+    "max_recall_at_5": 1.0,
+    "avg_hit_rate": 0.98,
+    "min_hit_rate": 0.0,
+    "max_hit_rate": 1.0,
+    "avg_recall_at_3": 0.94,
+    "min_recall_at_3": 0.0,
+    "max_recall_at_3": 1.0,
+    "avg_mrr": 0.98,
+    "min_mrr": 0.0,
+    "max_mrr": 1.0,
+    "avg_precision_at_1": 0.88,
+    "min_precision_at_1": 0.0,
+    "max_precision_at_1": 1.0,
+    "avg_recall_at_1": 0.8966666666666667,
+    "min_recall_at_1": 0.0,
+    "max_recall_at_1": 1.0,
+    "avg_ndcg_at_3": 0.858869664992495,
+    "min_ndcg_at_3": 0.0,
+    "max_ndcg_at_3": 1.0,
+    "avg_precision_at_5": 0.196,
+    "min_precision_at_5": 0.0,
+    "max_precision_at_5": 0.6,
+    "avg_average_precision": 0.94,
+    "min_average_precision": 0.0,
+    "max_average_precision": 1.0,
+    "avg_ndcg_at_5": 0.858869664992495,
+    "min_ndcg_at_5": 0.0,
+    "max_ndcg_at_5": 1.0,
+    "map": 0.94,
+    "overall_hit_rate": 0.98
+  },
+  "category_analysis": {
+    "gravity": {
+      "count": 8,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "knowledge": {
+      "count": 11,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "seismic": {
+      "count": 16,
+      "metrics": {
+        "precision_at_1": 0.9375,
+        "recall_at_3": 0.84375,
+        "mrr": 0.9375,
+        "hit_rate": 0.9375
+      }
+    },
+    "data_processing": {
+      "count": 10,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 0.95,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "none": {
+      "count": 2,
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "context_dependent": {
+      "count": 1,
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "ambiguous": {
+      "count": 1,
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "unsupported": {
+      "count": 1,
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    }
+  },
+  "difficulty_analysis": {
+    "easy": {
+      "count": 24,
+      "metrics": {
+        "precision_at_1": 0.9583333333333334,
+        "recall_at_3": 0.9583333333333334,
+        "mrr": 0.9583333333333334,
+        "hit_rate": 0.9583333333333334
+      }
+    },
+    "medium": {
+      "count": 20,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 0.9,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "hard": {
+      "count": 1,
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    "edge": {
+      "count": 5,
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_3": 1.0,
+        "mrr": 1.0,
+        "hit_rate": 1.0
+      }
+    }
+  },
+  "queries": [
+    {
+      "query_id": 1,
+      "query": "计算重力异常，我有一个球体模型，半径100米，密度差0.5g/cm³",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 2,
+      "query": "进行重力场正演计算",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 3,
+      "query": "计算棱柱体的重力响应",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 4,
+      "query": "模拟矿体引起的重力异常分布",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 5,
+      "query": "布格重力异常是怎么计算的",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0,
+        "gravity_field_modeling": 0.3
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.8408456402261453,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.8408456402261453,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 6,
+      "query": "计算圆柱体的重力效应",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 7,
+      "query": "地下管道的重力探测模拟",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 8,
+      "query": "gravity forward modeling for a buried sphere",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 9,
+      "query": "模拟CMP道集并应用NMO校正",
+      "recommended": [
+        "simulate_seismic_cmp_gather",
+        "apply_nmo_correction"
+      ],
+      "expected": [
+        "simulate_seismic_cmp_gather",
+        "apply_nmo_correction"
+      ],
+      "relevance_scores": {
+        "simulate_seismic_cmp_gather": 1.0,
+        "apply_nmo_correction": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 10,
+      "query": "生成地震CMP道集数据",
+      "recommended": [
+        "simulate_seismic_cmp_gather"
+      ],
+      "expected": [
+        "simulate_seismic_cmp_gather"
+      ],
+      "relevance_scores": {
+        "simulate_seismic_cmp_gather": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 11,
+      "query": "对道集进行NMO动校正",
+      "recommended": [
+        "apply_nmo_correction"
+      ],
+      "expected": [
+        "apply_nmo_correction"
+      ],
+      "relevance_scores": {
+        "apply_nmo_correction": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 12,
+      "query": "地震波形正演模拟，三层速度模型",
+      "recommended": [
+        "seismic_forward_modeling"
+      ],
+      "expected": [
+        "seismic_forward_modeling"
+      ],
+      "relevance_scores": {
+        "seismic_forward_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 13,
+      "query": "计算反射波时距曲线",
+      "recommended": [
+        "seismic_forward_modeling"
+      ],
+      "expected": [
+        "seismic_forward_modeling"
+      ],
+      "relevance_scores": {
+        "seismic_forward_modeling": 1.0,
+        "simulate_seismic_cmp_gather": 0.5
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.7601875334318685,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.7601875334318685,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 14,
+      "query": "可视化地震道集",
+      "recommended": [
+        "visualize_seismic_gather"
+      ],
+      "expected": [
+        "visualize_seismic_gather"
+      ],
+      "relevance_scores": {
+        "visualize_seismic_gather": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 15,
+      "query": "用wiggle方式显示地震数据",
+      "recommended": [
+        "visualize_seismic_gather"
+      ],
+      "expected": [
+        "visualize_seismic_gather"
+      ],
+      "relevance_scores": {
+        "visualize_seismic_gather": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 16,
+      "query": "生成合成地震记录",
+      "recommended": [
+        "seismic_forward_1d"
+      ],
+      "expected": [
+        "seismic_forward_modeling"
+      ],
+      "relevance_scores": {
+        "seismic_forward_modeling": 1.0,
+        "simulate_seismic_cmp_gather": 0.7
+      },
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 0.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 0.0,
+        "ndcg_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "ndcg_at_5": 0.0,
+        "mrr": 0.0,
+        "average_precision": 0.0,
+        "hit_rate": 0.0
+      }
+    },
+    {
+      "query_id": 17,
+      "query": "进行地震数据速度分析",
+      "recommended": [
+        "apply_nmo_correction"
+      ],
+      "expected": [
+        "apply_nmo_correction",
+        "simulate_seismic_cmp_gather"
+      ],
+      "relevance_scores": {
+        "apply_nmo_correction": 0.8,
+        "simulate_seismic_cmp_gather": 0.8
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6131471927654584,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6131471927654584,
+        "mrr": 1.0,
+        "average_precision": 0.5,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 18,
+      "query": "seismic forward modeling",
+      "recommended": [
+        "seismic_forward_modeling"
+      ],
+      "expected": [
+        "seismic_forward_modeling"
+      ],
+      "relevance_scores": {
+        "seismic_forward_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 19,
+      "query": "模拟水平层状介质的地震响应",
+      "recommended": [
+        "seismic_forward_modeling"
+      ],
+      "expected": [
+        "seismic_forward_modeling"
+      ],
+      "relevance_scores": {
+        "seismic_forward_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 20,
+      "query": "calculate NMO correction time shift",
+      "recommended": [
+        "apply_nmo_correction"
+      ],
+      "expected": [
+        "apply_nmo_correction"
+      ],
+      "relevance_scores": {
+        "apply_nmo_correction": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 21,
+      "query": "地震道集叠加处理",
+      "recommended": [
+        "apply_nmo_correction"
+      ],
+      "expected": [
+        "apply_nmo_correction",
+        "visualize_seismic_gather"
+      ],
+      "relevance_scores": {
+        "apply_nmo_correction": 0.9,
+        "visualize_seismic_gather": 0.5
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.7404574308885264,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.7404574308885264,
+        "mrr": 1.0,
+        "average_precision": 0.5,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 22,
+      "query": "地震勘探中的多次波问题",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 23,
+      "query": "使用30Hz雷克子波进行正演",
+      "recommended": [
+        "seismic_forward_modeling"
+      ],
+      "expected": [
+        "seismic_forward_modeling"
+      ],
+      "relevance_scores": {
+        "seismic_forward_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 24,
+      "query": "对数据进行低通滤波",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 25,
+      "query": "数据归一化处理",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 26,
+      "query": "去除数据中的线性趋势",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 27,
+      "query": "apply bandpass filter 10-50 Hz",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 28,
+      "query": "压制数据中的噪声",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 29,
+      "query": "信号处理和滤波操作",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 30,
+      "query": "高通滤波去除低频噪声",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 31,
+      "query": "数据预处理流程",
+      "recommended": [
+        "geophysical_data_processing"
+      ],
+      "expected": [
+        "geophysical_data_processing"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 32,
+      "query": "什么是NMO校正",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 33,
+      "query": "解释一下地震波的传播原理",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 34,
+      "query": "重力勘探的基本原理是什么",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 35,
+      "query": "如何进行速度分析",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0,
+        "apply_nmo_correction": 0.5
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.7601875334318685,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.7601875334318685,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 36,
+      "query": "explain Bouguer anomaly",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 37,
+      "query": "地球物理数据处理的常用方法有哪些",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 38,
+      "query": "CMP道集的概念和用途",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 39,
+      "query": "什么是动校正拉伸",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 40,
+      "query": "层状介质的波场特征",
+      "recommended": [
+        "query_geophysical_knowledge"
+      ],
+      "expected": [
+        "query_geophysical_knowledge"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.2,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 41,
+      "query": "计算地震反射并显示结果",
+      "recommended": [
+        "seismic_forward_modeling"
+      ],
+      "expected": [
+        "seismic_forward_modeling",
+        "visualize_seismic_gather"
+      ],
+      "relevance_scores": {
+        "seismic_forward_modeling": 1.0,
+        "visualize_seismic_gather": 0.8
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6645649565734895,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6645649565734895,
+        "mrr": 1.0,
+        "average_precision": 0.5,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 42,
+      "query": "先生成CMP道集，然后进行NMO校正，最后可视化结果",
+      "recommended": [
+        "simulate_seismic_cmp_gather",
+        "apply_nmo_correction",
+        "visualize_seismic_gather"
+      ],
+      "expected": [
+        "simulate_seismic_cmp_gather",
+        "apply_nmo_correction",
+        "visualize_seismic_gather"
+      ],
+      "relevance_scores": {
+        "simulate_seismic_cmp_gather": 1.0,
+        "apply_nmo_correction": 1.0,
+        "visualize_seismic_gather": 0.9
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.3333333333333333,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 1.0,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 43,
+      "query": "对地震数据进行滤波处理后可视化",
+      "recommended": [
+        "geophysical_data_processing",
+        "visualize_seismic_gather"
+      ],
+      "expected": [
+        "geophysical_data_processing",
+        "visualize_seismic_gather"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 1.0,
+        "visualize_seismic_gather": 0.8
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 44,
+      "query": "想了解重力异常计算方法并进行一个简单的计算",
+      "recommended": [
+        "query_geophysical_knowledge",
+        "gravity_field_modeling"
+      ],
+      "expected": [
+        "query_geophysical_knowledge",
+        "gravity_field_modeling"
+      ],
+      "relevance_scores": {
+        "query_geophysical_knowledge": 0.8,
+        "gravity_field_modeling": 1.0
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 0.8,
+        "precision_at_3": 0.6666666666666666,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.9509457695419298,
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.9509457695419298,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 45,
+      "query": "综合分析地震数据质量",
+      "recommended": [
+        "visualize_seismic_gather",
+        "apply_nmo_correction"
+      ],
+      "expected": [
+        "geophysical_data_processing",
+        "visualize_seismic_gather"
+      ],
+      "relevance_scores": {
+        "geophysical_data_processing": 0.9,
+        "visualize_seismic_gather": 0.9
+      },
+      "metrics": {
+        "precision_at_1": 1.0,
+        "recall_at_1": 0.5,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.3333333333333333,
+        "recall_at_3": 0.5,
+        "ndcg_at_3": 0.6131471927654584,
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "ndcg_at_5": 0.6131471927654584,
+        "mrr": 1.0,
+        "average_precision": 0.5,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 46,
+      "query": "你好",
+      "recommended": [],
+      "expected": [],
+      "relevance_scores": {},
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 47,
+      "query": "使用默认值",
+      "recommended": [
+        "simulate_seismic_cmp_gather",
+        "apply_nmo_correction",
+        "visualize_seismic_gather"
+      ],
+      "expected": [],
+      "relevance_scores": {},
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 48,
+      "query": "asdfghjkl",
+      "recommended": [],
+      "expected": [],
+      "relevance_scores": {},
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 49,
+      "query": "帮我计算一下",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [],
+      "relevance_scores": {},
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 0.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 0.0,
+        "precision_at_5": 0.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 0.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    },
+    {
+      "query_id": 50,
+      "query": "磁法勘探异常计算",
+      "recommended": [
+        "gravity_field_modeling"
+      ],
+      "expected": [],
+      "relevance_scores": {
+        "gravity_field_modeling": 0.2
+      },
+      "metrics": {
+        "precision_at_1": 0.0,
+        "recall_at_1": 1.0,
+        "ndcg_at_1": 1.0,
+        "precision_at_3": 0.0,
+        "recall_at_3": 1.0,
+        "ndcg_at_3": 1.0,
+        "precision_at_5": 0.0,
+        "recall_at_5": 1.0,
+        "ndcg_at_5": 1.0,
+        "mrr": 1.0,
+        "average_precision": 1.0,
+        "hit_rate": 1.0
+      }
+    }
+  ],
+  "phase9_stats": {
+    "parameter_validation_checks": 48,
+    "parameter_validation_errors": 0,
+    "parameter_validation_warnings": 0,
+    "dependency_checks": 48,
+    "dependency_errors": 1,
+    "recommendations_made": 0,
+    "recommendations_accurate": 0
+  },
+  "metadata": {
+    "generated_at": "2025-11-23T15:24:52.795139",
+    "total_queries": 50,
+    "k_values": [
+      1,
+      3,
+      5
+    ],
+    "phase9_enabled": true
+  }
+}

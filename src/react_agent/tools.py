@@ -6,12 +6,28 @@ These tools are intended as free examples to get started. For production use,
 consider implementing more robust and specialized tools tailored to your needs.
 """
 
-from typing import Any, Callable, List, Optional, cast
+from typing import Any, Callable, List, Optional, Union, cast
 
+from langchain_core.tools import StructuredTool
 from langchain_tavily import TavilySearch
 from langgraph.runtime import get_runtime
+from pydantic import BaseModel, Field
 
 from react_agent.context import Context
+from react_agent.tools_model_builders import MODEL_BUILDER_TOOLS
+from react_agent.tools_wavefield_analysis import WAVEFIELD_ANALYSIS_TOOLS
+from react_agent.tools_quality_control import QUALITY_CONTROL_TOOLS
+from react_agent.tools_visualization import VISUALIZATION_TOOLS
+from react_agent.tools_seismic_engines import SEISMIC_ENGINE_TOOLS
+
+
+# Pydantic schema for search tool
+class SearchInput(BaseModel):
+    """Input schema for search tool."""
+
+    query: str = Field(
+        description="Search query string to look up on the web"
+    )
 
 
 async def search(query: str) -> Optional[dict[str, Any]]:
@@ -26,4 +42,25 @@ async def search(query: str) -> Optional[dict[str, Any]]:
     return cast(dict[str, Any], await wrapped.ainvoke({"query": query}))
 
 
-TOOLS: List[Callable[..., Any]] = [search]
+# Wrap the search function as a StructuredTool
+SEARCH_TOOL = StructuredTool.from_function(
+    func=search,
+    name="search",
+    description=(
+        "Search for general web results using Tavily search engine. "
+        "Useful for answering questions about current events, recent information, "
+        "or any topic that requires up-to-date web search results."
+    ),
+    args_schema=SearchInput,
+    coroutine=search,  # Specify the async coroutine
+)
+
+
+TOOLS: List[Union[StructuredTool, Callable[..., Any]]] = [
+    SEARCH_TOOL,
+    *MODEL_BUILDER_TOOLS,
+    *WAVEFIELD_ANALYSIS_TOOLS,
+    *QUALITY_CONTROL_TOOLS,
+    *VISUALIZATION_TOOLS,
+    *SEISMIC_ENGINE_TOOLS,  # External Engines: Devito/PyKonal/Reflectivity
+]

@@ -10,7 +10,7 @@
 import shutil
 import sys
 import unicodedata
-from typing import List, Optional, Tuple
+from typing import Callable, List, Optional, Tuple
 
 
 def get_display_width(text: str) -> int:
@@ -283,228 +283,228 @@ class ClaudeCodeStyle:
         """获取输入框下边线（当前风格不再绘制下边线）。"""
         return ""
 
-    def capture_user_input(self) -> Tuple[str, int]:
-        """交互式捕获用户输入，并即时渲染浅灰背景输入框。
+    def capture_user_input(
+        self,
+        on_toggle_shortcuts: Optional[Callable[[], None]] = None,
+        on_hide_shortcuts: Optional[Callable[[], None]] = None,
+        on_clear: Optional[Callable[[], None]] = None,
+        on_cancel: Optional[Callable[[], None]] = None,
+        *,
+        context_percent: int = 100,
+    ) -> Tuple[str, int]:
+        """交互式捕获用户输入，支持多行粘贴。
+
+        采用批量处理方式：
+        - 粘贴时一次性读取所有内容，不逐字符渲染
+        - 手动输入时正常渲染
+        - Enter: 换行
+        - Ctrl+D 或双Enter: 提交
 
         Returns:
             (用户原始输入, 渲染的行数) —— 行数用于后续清除输入框。
         """
-        # 非 TTY 环境或无法使用 termios 时回退到简单输入
         try:
             import termios
             import tty
+            import select
         except ImportError:
-            text = input(self.get_input_prompt(with_borders=True))
-            bottom_border = self.get_input_bottom_border()
-            if bottom_border:
-                print(bottom_border)
-            return text, 1
+            termios = None
 
-        if not sys.stdin.isatty():
-            text = input(self.get_input_prompt(with_borders=True))
-            bottom_border = self.get_input_bottom_border()
-            if bottom_border:
-                print(bottom_border)
-            return text, 1
+        width = shutil.get_terminal_size().columns or 80
+        frame_height = 2
+
+        def _render_input_box(content: str, line_info: str = "") -> str:
+            """渲染输入行"""
+            prompt = self.colors.PROMPT + " "
+            if line_info:
+                prompt += line_info + " "
+            prompt_width = get_display_width(prompt)
+            max_content = width - prompt_width - 1
+            display = content if get_display_width(content) <= max_content else content[:max_content-3] + "..."
+            padding = max(width - prompt_width - get_display_width(display), 0)
+            return (
+                f"{self.colors.BG_DARK_GRAY}{self.colors.WHITE}"
+                f"{prompt}{display}{' ' * padding}{self.colors.RESET}"
+            )
+
+        def _render_status(total_lines: int) -> str:
+            """渲染状态栏"""
+            if total_lines > 1:
+                info = f"  {context_percent}% · {total_lines} lines · ↑↓ switch · Ctrl+D submit"
+            else:
+                info = f"  {context_percent}% context left · ? shortcuts · Ctrl+D submit"
+            return f"{self.colors.DIM}{info.ljust(width)}{self.colors.RESET}"
+
+        if termios is None or not sys.stdin.isatty():
+            # Fallback
+            print(_render_input_box("", ""))
+            print(_render_status(1))
+            sys.stdout.write("\033[2A\r")
+            sys.stdout.flush()
+            text = input()
+            if text and on_hide_shortcuts:
+                on_hide_shortcuts()
+            return text, frame_height
 
         fd = sys.stdin.fileno()
         old_settings = termios.tcgetattr(fd)
 
-        buffer: List[str] = [""]
-        cursor_line = 0
-        cursor_col = 0
-        rendered_lines = 0
-        last_drawn_cursor_line = 0
-        prompt_display_width = 2  # '> ' 提示符宽度
+        lines: List[str] = [""]
+        cur_line = 0
+        cur_col = 0
+        last_enter = False
 
-        padding_above = 1
-        padding_below = 1
-        lines_before_content = 1 + padding_above  # 顶部边线 + 上方内边距
-        anchor_saved = False
-
-        def render() -> None:
-            nonlocal rendered_lines, last_drawn_cursor_line, anchor_saved
-
-            bg = self.colors.BG_DARK_GRAY
-            fg = self.colors.WHITE
-            prompt_symbol = self.colors.PROMPT
-            reset = self.colors.RESET
-
-            terminal_width = shutil.get_terminal_size().columns
-            body_width = max(terminal_width - prompt_display_width, 0)
-
-            padding_line = f"{bg}{' ' * max(terminal_width, 1)}{reset}"
-            separator = self.get_separator()
-
-            lines = [separator]
-            if padding_above > 0:
-                lines.extend(padding_line for _ in range(padding_above))
-
-            for line in buffer:
-                content = line if line else ""
-                content_width = get_display_width(content)
-                padding_width = max(body_width - content_width, 0)
-                padding = " " * padding_width
-                lines.append(f"{bg}{fg}{prompt_symbol} {content}{padding}{reset}")
-
-            if padding_below > 0:
-                lines.extend(padding_line for _ in range(padding_below))
-            lines.append(separator)
-
-            total_lines = len(lines)
-            clear_lines = max(rendered_lines, total_lines)
-
-            if not anchor_saved:
-                # 与上一条输出保持一个空行间距，并记录锚点
-                sys.stdout.write("\n")
-                sys.stdout.write("\033[s")
-                anchor_saved = True
-            else:
-                sys.stdout.write("\033[u")
-
-            if total_lines > rendered_lines:
-                additional = total_lines - rendered_lines
-                for _ in range(additional):
-                    sys.stdout.write("\033[2K\r")
-                    sys.stdout.write("\n")
-                sys.stdout.write("\033[u")
-
-            if clear_lines:
-                for idx in range(clear_lines):
-                    sys.stdout.write("\033[2K\r")
-                    if idx < clear_lines - 1:
-                        sys.stdout.write("\033[B")
-                sys.stdout.write(f"\033[{clear_lines - 1 if clear_lines > 0 else 0}A")
-                sys.stdout.write("\r")
-
-            for index, line in enumerate(lines):
-                sys.stdout.write("\033[2K\r")
-                sys.stdout.write(line)
-                if index < len(lines) - 1:
-                    sys.stdout.write("\n")
-
-            rendered_lines = total_lines
-
-            # 将光标移动到当前输入位置
-            sys.stdout.write("\033[u")
-            sys.stdout.write(f"\033[{lines_before_content}E")
-            if cursor_line:
-                sys.stdout.write(f"\033[{cursor_line}E")
-
-            current_line_before_cursor = buffer[cursor_line][:cursor_col]
-            display_col = get_display_width(current_line_before_cursor)
-            sys.stdout.write(f"\033[{prompt_display_width + display_col}C")
+        def draw() -> None:
+            """绘制当前状态"""
+            nonlocal width
+            width = shutil.get_terminal_size().columns or 80
+            line_info = f"[{cur_line+1}/{len(lines)}]" if len(lines) > 1 else ""
+            # 清除并重绘两行
+            sys.stdout.write("\r\033[K")  # 清除当前行
+            sys.stdout.write(_render_input_box(lines[cur_line], line_info))
+            sys.stdout.write("\n\r\033[K")  # 下一行并清除
+            sys.stdout.write(_render_status(len(lines)))
+            sys.stdout.write("\033[A\r")  # 回到输入行
+            # 定位光标
+            prompt_len = get_display_width(self.colors.PROMPT + " ")
+            if len(lines) > 1:
+                prompt_len += get_display_width(f"[{cur_line+1}/{len(lines)}] ")
+            col = prompt_len + get_display_width(lines[cur_line][:cur_col])
+            if col > 0:
+                sys.stdout.write(f"\033[{col}C")
             sys.stdout.flush()
-            last_drawn_cursor_line = cursor_line
+
+        def read_all_available() -> str:
+            """读取所有可用的输入（用于粘贴检测）"""
+            result = ""
+            while True:
+                if select.select([sys.stdin], [], [], 0)[0]:
+                    result += sys.stdin.read(1)
+                else:
+                    break
+            return result
 
         try:
             tty.setraw(fd)
-            render()
+
+            # 初始绘制
+            sys.stdout.write(_render_input_box("", "") + "\n")
+            sys.stdout.write(_render_status(1) + "\n")
+            sys.stdout.write("\033[2A\r")
+            prompt_len = get_display_width(self.colors.PROMPT + " ")
+            sys.stdout.write(f"\033[{prompt_len}C")
+            sys.stdout.flush()
 
             while True:
                 char = sys.stdin.read(1)
 
-                if char == "\r":  # Enter - 提交输入
-                    break
+                # 检查是否有更多数据（粘贴操作）
+                more_data = read_all_available()
+                if more_data:
+                    # 这是粘贴操作，批量处理
+                    all_chars = char + more_data
+                    for c in all_chars:
+                        if c == '\r' or c == '\n':
+                            # 换行
+                            rest = lines[cur_line][cur_col:]
+                            lines[cur_line] = lines[cur_line][:cur_col]
+                            lines.insert(cur_line + 1, rest)
+                            cur_line += 1
+                            cur_col = 0
+                        elif c.isprintable():
+                            lines[cur_line] = lines[cur_line][:cur_col] + c + lines[cur_line][cur_col:]
+                            cur_col += 1
+                    # 粘贴完成后渲染一次
+                    draw()
+                    continue
+
+                # 单字符处理（手动输入）
+                if char == "?":
+                    if len(lines) == 1 and lines[0] == "" and on_toggle_shortcuts:
+                        on_toggle_shortcuts()
+                        draw()
+                    continue
+
+                if char == "\x04":  # Ctrl+D
+                    text = "\n".join(lines)
+                    if text.strip():
+                        break
+                    raise EOFError
+
+                if char == "\r" or char == "\n":
+                    if last_enter and lines[cur_line] == "":
+                        # 双Enter提交
+                        if len(lines) > 1 and lines[-1] == "":
+                            lines.pop()
+                        break
+                    rest = lines[cur_line][cur_col:]
+                    lines[cur_line] = lines[cur_line][:cur_col]
+                    lines.insert(cur_line + 1, rest)
+                    cur_line += 1
+                    cur_col = 0
+                    last_enter = True
+                    draw()
+                    continue
+
+                last_enter = False
+
                 if char == "\x03":  # Ctrl+C
                     raise KeyboardInterrupt
-                if char == "\x04":  # Ctrl+D
-                    raise EOFError
-                if char in ("\x7f", "\b"):  # Backspace/Delete
-                    if cursor_col > 0:
-                        line = buffer[cursor_line]
-                        buffer[cursor_line] = line[:cursor_col - 1] + line[cursor_col:]
-                        cursor_col -= 1
-                    elif cursor_line > 0:
-                        prev_line = buffer[cursor_line - 1]
-                        current = buffer.pop(cursor_line)
-                        cursor_line -= 1
-                        cursor_col = len(prev_line)
-                        buffer[cursor_line] = prev_line + current
-                    render()
-                    continue
-                if char == "\n":  # Ctrl+J - 插入换行
-                    current_line = buffer[cursor_line]
-                    buffer[cursor_line] = current_line[:cursor_col]
-                    remainder = current_line[cursor_col:]
-                    buffer.insert(cursor_line + 1, remainder)
-                    cursor_line += 1
-                    cursor_col = 0
-                    render()
-                    continue
-                if char == "\x1b":  # Escape 序列（方向键等）
-                    seq_first = sys.stdin.read(1)
-                    if not seq_first:
-                        continue
 
-                    final_char = ""
-                    if seq_first == "[":
-                        params = ""
-                        while True:
-                            seq_char = sys.stdin.read(1)
-                            if not seq_char:
-                                break
-                            if seq_char.isalpha():
-                                final_char = seq_char
-                                break
-                            params += seq_char
-                    else:
-                        continue
-
-                    if final_char == "D":  # 左箭头
-                        if cursor_col > 0:
-                            cursor_col -= 1
-                        elif cursor_line > 0:
-                            cursor_line -= 1
-                            cursor_col = len(buffer[cursor_line])
-                        render()
-                        continue
-                    if final_char == "C":  # 右箭头
-                        line = buffer[cursor_line]
-                        if cursor_col < len(line):
-                            cursor_col += 1
-                        elif cursor_line < len(buffer) - 1:
-                            cursor_line += 1
-                            cursor_col = 0
-                        render()
-                        continue
-                    if final_char == "A":  # 上箭头
-                        if cursor_line > 0:
-                            cursor_line -= 1
-                            cursor_col = min(cursor_col, len(buffer[cursor_line]))
-                            render()
-                        continue
-                    if final_char == "B":  # 下箭头
-                        if cursor_line < len(buffer) - 1:
-                            cursor_line += 1
-                            cursor_col = min(cursor_col, len(buffer[cursor_line]))
-                            render()
-                        continue
-                    # 其他 ESC 序列直接忽略
+                if char in ("\x7f", "\b"):  # Backspace
+                    if cur_col > 0:
+                        lines[cur_line] = lines[cur_line][:cur_col-1] + lines[cur_line][cur_col:]
+                        cur_col -= 1
+                    elif cur_line > 0:
+                        prev = lines[cur_line - 1]
+                        lines[cur_line - 1] = prev + lines[cur_line]
+                        lines.pop(cur_line)
+                        cur_line -= 1
+                        cur_col = len(prev)
+                    draw()
                     continue
 
-                # 可打印字符
+                if char == "\x15":  # Ctrl+U
+                    lines = [""]
+                    cur_line = 0
+                    cur_col = 0
+                    draw()
+                    continue
+
+                if char == "\x1b":  # Escape
+                    n1 = sys.stdin.read(1)
+                    if n1 == "[":
+                        n2 = sys.stdin.read(1)
+                        if n2 == "A" and cur_line > 0:  # Up
+                            cur_line -= 1
+                            cur_col = min(cur_col, len(lines[cur_line]))
+                            draw()
+                        elif n2 == "B" and cur_line < len(lines) - 1:  # Down
+                            cur_line += 1
+                            cur_col = min(cur_col, len(lines[cur_line]))
+                            draw()
+                        elif n2 == "C" and cur_col < len(lines[cur_line]):  # Right
+                            cur_col += 1
+                            draw()
+                        elif n2 == "D" and cur_col > 0:  # Left
+                            cur_col -= 1
+                            draw()
+                    continue
+
                 if char.isprintable():
-                    line = buffer[cursor_line]
-                    buffer[cursor_line] = line[:cursor_col] + char + line[cursor_col:]
-                    cursor_col += 1
-                    render()
-                    continue
+                    if on_hide_shortcuts:
+                        on_hide_shortcuts()
+                    lines[cur_line] = lines[cur_line][:cur_col] + char + lines[cur_line][cur_col:]
+                    cur_col += 1
+                    draw()
 
         finally:
             termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
 
-        # 最终将光标移动到输入框下方
-        if rendered_lines:
-            sys.stdout.write("\r")
-            current_index = lines_before_content + cursor_line
-            lines_down = rendered_lines - (current_index + 1)
-            if lines_down > 0:
-                sys.stdout.write(f"\033[{lines_down}B")
-            sys.stdout.write("\r")
-            sys.stdout.flush()
+        if on_hide_shortcuts:
+            on_hide_shortcuts()
 
-        return "\n".join(buffer), rendered_lines
+        return "\n".join(lines), frame_height
 
     def replace_input_box_with_message(self, text: str, box_height: int) -> None:
         """清除输入框并显示格式化的用户消息。"""

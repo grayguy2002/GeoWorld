@@ -1,0 +1,38 @@
+{
+  "artifact_id": "velocity_model_builder_20251202_162054_4fedc1",
+  "artifact_type": "velocity_model_builder",
+  "created_at": "2025-12-02T16:20:54.481261",
+  "summary": "0层速度模型",
+  "full_data": {
+    "status": "success",
+    "results": {
+      "velocities": [
+        2000.0,
+        3000.0,
+        4000.0
+      ],
+      "thicknesses": [
+        100.0,
+        200.0,
+        300.0
+      ],
+      "depths": [
+        0.0,
+        100.0,
+        300.0,
+        600.0
+      ],
+      "num_layers": 3,
+      "total_depth": 600.0,
+      "velocity_range": [
+        2000.0,
+        4000.0
+      ]
+    },
+    "interpretation": "✅ 成功构建 3 层速度模型\n\n模型特征：\n  - 速度范围: 2000 - 4000 m/s\n  - 总深度: 600 m\n  - 模型类型: constant\n\n分层详情：\n  第 1 层: 速度 2000 m/s, 厚度 100 m, 深度 0-100 m\n  第 2 层: 速度 3000 m/s, 厚度 200 m, 深度 100-300 m\n  第 3 层: 速度 4000 m/s, 厚度 300 m, 深度 300-600 m\n\n物理合理性：\n  ✓ 速度递增，符合典型沉积盆地特征\n  ✓ 层速度比 ≤ 1.5，物理合理\n\n📝 使用说明：\n  - 可视化: velocity_model_plotter(model_json=json.dumps(results字段))\n  - 密度转换: density_model_builder(velocity_model_json=json.dumps(results字段))\n  - 质量检查: model_quality_checker(model_json=json.dumps(results字段))\n\n⚠️ **重要警告**:\n  - 不要添加 'nx', 'nz' 等字段\n  - 不要修改 'velocities' 为嵌套列表 [[...]]\n  - 直接使用 results 字段，不做任何转换！\n"
+  },
+  "metadata": {
+    "step_id": "step_1_velocity",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

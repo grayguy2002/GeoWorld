@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import os
-from typing import Tuple
+from typing import Optional, Tuple
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import BaseMessage
@@ -104,3 +104,73 @@ def load_chat_model(fully_specified_name: str) -> BaseChatModel:
     """Load a chat model using GeoWorld unified LLM factory."""
     _provider, model = _parse_model_name(fully_specified_name)
     return get_llm(model=model)
+
+
+MODEL_CONTEXT_LIMITS: dict[str, int] = {
+    "gpt-4o": 128_000,
+    "gpt-4o-mini": 128_000,
+    "gpt-4.1": 128_000,
+    "gpt-4.1-mini": 128_000,
+    "gpt-4-turbo": 128_000,
+    "gpt-4.1-nano": 65_536,
+    "o1": 200_000,
+    "o1-mini": 200_000,
+}
+DEFAULT_CONTEXT_LIMIT = 128_000
+
+
+def _normalize_model_slug(model_name: str) -> str:
+    return model_name.split("/", 1)[-1].lower()
+
+
+def resolve_model_context_limit(model_name: str) -> int:
+    slug = _normalize_model_slug(model_name)
+    for prefix, limit in MODEL_CONTEXT_LIMITS.items():
+        if slug.startswith(prefix):
+            return limit
+    return DEFAULT_CONTEXT_LIMIT
+
+
+def extract_total_tokens(message: BaseMessage) -> Optional[int]:
+    usage = getattr(message, "usage_metadata", None)
+    if isinstance(usage, dict):
+        total = usage.get("total_tokens")
+        if isinstance(total, int):
+            return total
+        input_tokens = usage.get("input_tokens")
+        output_tokens = usage.get("output_tokens")
+        if isinstance(input_tokens, int) and isinstance(output_tokens, int):
+            return input_tokens + output_tokens
+
+    response_metadata = getattr(message, "response_metadata", None)
+    if isinstance(response_metadata, dict):
+        token_usage = response_metadata.get("token_usage") or response_metadata.get("usage")
+        if isinstance(token_usage, dict):
+            total = token_usage.get("total_tokens")
+            if isinstance(total, int):
+                return total
+            prompt = token_usage.get("prompt_tokens") or token_usage.get("input_tokens")
+            completion = token_usage.get("completion_tokens") or token_usage.get("output_tokens")
+            if isinstance(prompt, int) and isinstance(completion, int):
+                return prompt + completion
+
+    additional_kwargs = getattr(message, "additional_kwargs", None)
+    if isinstance(additional_kwargs, dict):
+        usage = additional_kwargs.get("usage")
+        if isinstance(usage, dict):
+            total = usage.get("total_tokens")
+            if isinstance(total, int):
+                return total
+
+    return None
+
+
+def compute_context_percent(model_name: str, message: BaseMessage) -> Optional[int]:
+    total_tokens = extract_total_tokens(message)
+    if total_tokens is None:
+        return None
+    limit = resolve_model_context_limit(model_name)
+    used = min(total_tokens, limit)
+    remaining = max(limit - used, 0)
+    percent = int(round((remaining / limit) * 100))
+    return max(0, min(100, percent))

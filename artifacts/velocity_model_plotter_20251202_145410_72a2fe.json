@@ -1,0 +1,39 @@
+{
+  "artifact_id": "velocity_model_plotter_20251202_145410_72a2fe",
+  "artifact_type": "velocity_model_plotter",
+  "created_at": "2025-12-02T14:54:10.825432",
+  "summary": "可视化完成",
+  "full_data": {
+    "status": "success",
+    "model_type": "velocity",
+    "output_path": "/mnt/c/Users/盖/Desktop/Projects/MAS/GeoWorld/v2/outputs/visualizations/velocity_model_20251202_145410.png",
+    "model_info": {
+      "shape": [
+        1000,
+        100
+      ],
+      "nx": 100,
+      "nz": 1000,
+      "dx": 25.0,
+      "dz": 2.5,
+      "width_m": 2500.0,
+      "depth_m": 2500.0
+    },
+    "statistics": {
+      "min": 100.0,
+      "max": 4000.0,
+      "mean": 1860.0,
+      "std": 1533.101431738944
+    },
+    "plot_info": {
+      "colormap": "jet",
+      "title": "速度模型",
+      "dpi": 150
+    },
+    "interpretation": "✅ Velocity 模型可视化完成\n\n📐 模型尺寸：\n   - 网格：1000 × 100 (nz × nx)\n   - 物理尺寸：2500m × 2500m\n   - 网格间距：dx=25.0m, dz=2.5m\n\n📊 模型统计：\n   - 最小值：100.00\n   - 最大值：4000.00\n   - 平均值：1860.00\n   - 标准差：1533.10\n\n💾 图像信息：\n   - 保存路径：/mnt/c/Users/盖/Desktop/Projects/MAS/GeoWorld/v2/outputs/visualizations/velocity_model_20251202_145410.png\n   - 颜色映射：jet\n   - 图像尺寸：1500×900像素（150 DPI）\n"
+  },
+  "metadata": {
+    "step_id": "step_4_viz_velocity",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

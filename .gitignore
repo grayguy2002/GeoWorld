@@ -163,3 +163,25 @@ cython_debug/
 #.idea/
 
 .langgraph_api
+
+# Temporary development files
+test_*.py
+debug_*.py
+quick_*.py
+simple_*.py
+*_test.py
+fix_*.py
+view_*.py
+find_*.py
+
+# Development notes and documentation archives
+docs/dev-notes/
+
+# Third-party cloned repositories
+codex/
+
+# Temporary markdown files
+*_FIX*.md
+*_DESIGN*.md
+*_PROGRESS*.md
+*_ANALYSIS*.md

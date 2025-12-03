@@ -1,0 +1,28 @@
+{
+  "artifact_id": "simulation_quality_validator_20251202_153309_43abd6",
+  "artifact_type": "simulation_quality_validator",
+  "created_at": "2025-12-02T15:33:09.429853",
+  "summary": "质量检查: success",
+  "full_data": {
+    "status": "success",
+    "quality_status": "PASS",
+    "data_type": "seismogram_trace",
+    "data_shape": [
+      1000
+    ],
+    "checks": {
+      "has_nan": false,
+      "has_inf": false,
+      "n_issues": 0,
+      "n_warnings": 0
+    },
+    "issues": [],
+    "warnings": [],
+    "recommendation": "✅ 模拟结果质量良好",
+    "interpretation": "✅ 模拟质量验证完成\n\n📊 数据类型：seismogram_trace\n📐 数据尺寸：(1000,)\n\n🔍 验证结果：\n   - 状态：PASS\n   - 严重问题：0个\n   - 警告：0个\n\n💡 建议：✅ 模拟结果质量良好\n"
+  },
+  "metadata": {
+    "step_id": "step_8_validation",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}

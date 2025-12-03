@@ -1,0 +1,17 @@
+{
+  "artifact_id": "seismogram_plotter_20251202_153309_5f37c3",
+  "artifact_type": "seismogram_plotter",
+  "created_at": "2025-12-02T15:33:09.440518",
+  "summary": "可视化完成",
+  "full_data": {
+    "status": "error",
+    "error": "name 'sys' is not defined",
+    "error_type": "NameError",
+    "traceback": "Traceback (most recent call last):\n  File \"/mnt/c/Users/盖/Desktop/Projects/MAS/GeoWorld/v2/src/react_agent/tools_visualization.py\", line 684, in seismogram_plotter_tool\n    print(f\"[INFO] Detected compact format, using first_trace for visualization\", file=sys.stderr)\n                                                                                       ^^^\nNameError: name 'sys' is not defined. Did you forget to import 'sys'\n",
+    "interpretation": "❌ 地震记录可视化失败：name 'sys' is not defined"
+  },
+  "metadata": {
+    "step_id": "step_9_viz_seismogram",
+    "workflow_id": "seismic_forward_1d_workflow"
+  }
+}
